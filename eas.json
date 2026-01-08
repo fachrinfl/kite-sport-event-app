@@ -1,0 +1,49 @@
+{
+  "cli": {
+    "version": ">= 10.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "prebuildCommand": "prebuild --clean",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "prebuildCommand": "prebuild --clean"
+    },
+    "production": {
+      "distribution": "store",
+      "resourceClass": "large",
+      "environment": "production",
+      "cache": {
+        "key": "production-cache-v1",
+        "paths": ["node_modules/.cache", "ios/build", "android/app/build"]
+      },
+      "ios": {
+        "resourceClass": "large",
+        "scheme": "kitesports",
+        "applicationArchivePath": "ios/build/*",
+        "buildConfiguration": "Release"
+      },
+      "prebuildCommand": "prebuild --clean",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "NODE_ENV": "production",
+        "EXPO_PUBLIC_ENV": "production"
+      }
+    }
+  }
+}
